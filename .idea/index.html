@@ -1,0 +1,64 @@
+!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Простое приложение для учёта прочитанных и запланированных книг.">
+    <title>Моя книжная полка</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<main class="container">
+    <header class="page-header">
+        <p class="eyebrow">Личная библиотека</p>
+        <h1>Моя книжная полка <span aria-hidden="true">📚</span></h1>
+        <p class="subtitle">Сохраняй книги, отмечай прочитанное и находи следующую историю.</p>
+    </header>
+
+    <section class="stats" aria-label="Статистика библиотеки">
+        <article class="stat-card"><span id="total-count">0</span><p>Всего книг</p></article>
+        <article class="stat-card"><span id="read-count">0</span><p>Прочитано</p></article>
+        <article class="stat-card"><span id="planned-count">0</span><p>В планах</p></article>
+    </section>
+
+    <section class="panel">
+        <h2>Добавить книгу</h2>
+        <form id="book-form" class="book-form">
+            <label>Название книги
+                <input id="book-title" name="title" type="text" placeholder="Например, Маленький принц" maxlength="80" required>
+            </label>
+            <label>Автор
+                <input id="book-author" name="author" type="text" placeholder="Антуан де Сент-Экзюпери" maxlength="60" required>
+            </label>
+            <label>Статус
+                <select id="book-status" name="status">
+                    <option value="planned">В планах</option>
+                    <option value="read">Прочитано</option>
+                </select>
+            </label>
+            <button class="primary-button" type="submit">Добавить книгу</button>
+        </form>
+    </section>
+
+    <section class="library-section">
+        <div class="library-heading">
+            <div><h2>Мои книги</h2><p id="results-label" class="muted">Все книги</p></div>
+            <label class="search-label">Поиск
+                <input id="search-input" type="search" placeholder="Название или автор...">
+            </label>
+        </div>
+        <div class="filters" role="group" aria-label="Фильтр книг">
+            <button class="filter-button active" data-filter="all" type="button">Все</button>
+            <button class="filter-button" data-filter="planned" type="button">В планах</button>
+            <button class="filter-button" data-filter="read" type="button">Прочитано</button>
+        </div>
+        <ul id="book-list" class="book-list" aria-live="polite"></ul>
+        <p id="empty-message" class="empty-message">Пока книг нет. Добавь первую книгу выше!</p>
+    </section>
+
+    <footer>Данные сохраняются в этом браузере автоматически.</footer>
+</main>
+</body>
+</html>
+
