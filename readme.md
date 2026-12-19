@@ -4,7 +4,7 @@
 
 ## Демо
 
-
+https://melmanpvp.github.io/HexletPetProject/
 
 ## Технологии
 
